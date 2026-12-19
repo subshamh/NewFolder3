@@ -4,6 +4,7 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -24,7 +25,6 @@ jobs:
           include-prerelease: true
 
       - name: Download Dalamud reference assemblies
-        id: dalamud
         shell: pwsh
         run: |
           $archive = Join-Path $env:RUNNER_TEMP "dalamud.zip"
@@ -92,6 +92,7 @@ jobs:
             -Force
 
       - name: Publish GitHub release
+        if: github.ref_type == 'tag'
         uses: softprops/action-gh-release@v2
         with:
           name: ${{ github.ref_name }}
